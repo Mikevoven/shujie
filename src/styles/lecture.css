@@ -411,9 +411,7 @@
   display: inline-block;
 }
 
-/* ============================================================
-   公式排版修正：上下标、分式与大型定界符的基线/行高/裁剪
-   ============================================================ */
+/* 公式排版：保持 KaTeX 默认字体度量，仅处理超宽公式的横向滚动与裁剪 */
 .lecture-md {
   line-height: 1.95;
 }
@@ -427,7 +425,6 @@
 }
 
 .katex {
-  line-height: 1.2;
   text-rendering: auto;
 }
 
@@ -436,22 +433,11 @@
   overflow-y: hidden;
   padding: 10px 2px 8px;
   margin: 12px 0;
+  -webkit-overflow-scrolling: touch;
 }
 
 .katex-display > .katex {
-  line-height: 1.25;
   padding: 1px 0;
-}
-
-sup,
-sub {
-  line-height: 0;
-  font-size: 0.75em;
-}
-
-/* 分数块在行内时不再挤压上下行 */
-.lecture-md .katex .mfrac > span > span {
-  padding: 0 0.06em;
 }
 
 /* ============================================================
