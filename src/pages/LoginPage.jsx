@@ -37,7 +37,7 @@ function EyeIcon({ hidden }) {
 }
 
 export default function LoginPage() {
-  const { user, login } = useAuth()
+  const { user, login, loginGuest } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const [username, setUsername] = useState(() => getLastUsername())
@@ -50,6 +50,11 @@ export default function LoginPage() {
 
   if (user) return <Navigate to="/" replace />
   const from = location.state?.from?.pathname ?? '/'
+
+  const handleGuest = () => {
+    loginGuest()
+    navigate(from, { replace: true })
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -183,12 +188,13 @@ export default function LoginPage() {
               {submitting ? '登录中…' : '登录'}
             </button>
           </form>
-          <div className="login-footer">
-            <span>还没有账号？</span>
-            <button className="login-text-button" type="button" onClick={() => setShowTip(true)}>
-              学生注册
-            </button>
+          <div className="login-divider">
+            <span>或</span>
           </div>
+          <button className="login-guest-button" type="button" onClick={handleGuest}>
+            以访客身份进入
+          </button>
+          <p className="login-guest-note">无需账号，直接查看全部讲义、例题、解析与交互演示</p>
           <p className="login-note">教师账号由服务器管理员分发</p>
         </div>
       </main>

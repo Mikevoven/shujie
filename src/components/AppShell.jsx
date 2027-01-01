@@ -17,8 +17,10 @@ export default function AppShell({ children }) {
             </span>
           </Link>
           <div className="app-user">
-            <span className="app-role">{user?.displayName ?? '超级管理员'}</span>
-            <span className="app-username">{user?.username}</span>
+            <span className={`app-role ${user?.role === 'guest' ? 'app-role--guest' : ''}`}>
+              {user?.role === 'guest' ? '访客模式' : user?.displayName ?? '超级管理员'}
+            </span>
+            <span className="app-username">{user?.role === 'guest' ? '免登录浏览' : user?.username}</span>
             <button
               className="app-logout"
               type="button"
@@ -27,7 +29,7 @@ export default function AppShell({ children }) {
                 navigate('/login', { replace: true })
               }}
             >
-              退出登录
+              {user?.role === 'guest' ? '退出访客' : '退出登录'}
             </button>
           </div>
         </div>

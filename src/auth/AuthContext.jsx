@@ -12,6 +12,12 @@ const ADMIN_ACCOUNT = {
   role: 'super_admin',
 }
 
+const GUEST_ACCOUNT = {
+  username: 'guest',
+  displayName: '访客',
+  role: 'guest',
+}
+
 const SESSION_KEY = 'math-site-session'
 const LAST_USER_KEY = 'math-site-last-username'
 
@@ -29,15 +35,14 @@ function readSession() {
       const raw = getStorage(kind)?.getItem(SESSION_KEY)
       if (!raw) continue
       const data = JSON.parse(raw)
-      if (
-        data.username === ADMIN_ACCOUNT.username &&
-        data.role === ADMIN_ACCOUNT.role &&
-        typeof data.loginAt === 'number'
-      ) {
+      const isAdmin = data.username === ADMIN_ACCOUNT.username && data.role === ADMIN_ACCOUNT.role
+      const isGuest = data.username === GUEST_ACCOUNT.username && data.role === GUEST_ACCOUNT.role
+      if ((isAdmin || isGuest) && typeof data.loginAt === 'number') {
+        const account = isAdmin ? ADMIN_ACCOUNT : GUEST_ACCOUNT
         return {
-          username: data.username,
-          displayName: data.displayName ?? ADMIN_ACCOUNT.displayName,
-          role: data.role,
+          username: account.username,
+          displayName: account.displayName,
+          role: account.role,
           loginAt: data.loginAt,
         }
       }
@@ -118,6 +123,29 @@ export function AuthProvider({ children }) {
     return true
   }, [])
 
+  const loginGuest = useCallback(() => {
+    const session = {
+      username: GUEST_ACCOUNT.username,
+      displayName: GUEST_ACCOUNT.displayName,
+      role: GUEST_ACCOUNT.role,
+      loginAt: Date.now(),
+    }
+    setUser(session)
+    for (const kind of ['local', 'session']) {
+      try {
+        getStorage(kind)?.removeItem(SESSION_KEY)
+      } catch {
+        /* ignore */
+      }
+    }
+    try {
+      getStorage('local')?.setItem(SESSION_KEY, JSON.stringify(session))
+    } catch {
+      /* ignore */
+    }
+    return session
+  }, [])
+
   const logout = useCallback(() => {
     setUser(null)
     for (const kind of ['local', 'session']) {
@@ -129,7 +157,7 @@ export function AuthProvider({ children }) {
     }
   }, [])
 
-  const value = useMemo(() => ({ user, login, logout }), [user, login, logout])
+  const value = useMemo(() => ({ user, login, loginGuest, logout }), [user, login, loginGuest, logout])
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
