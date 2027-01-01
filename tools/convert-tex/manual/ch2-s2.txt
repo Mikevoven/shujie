@@ -1,0 +1,22 @@
+@ex10
+H: 已知“和为定值”，求“积的最大值”，直接用基本不等式 $a+2b\geqslant 2\sqrt{2ab}$，把 $a+2b=1$ 代入，并写清取等条件。
+A: $\dfrac{1}{8}$
+S: 因为 $a>0$，$b>0$，由基本不等式得 $1=a+2b\geqslant 2\sqrt{2ab}$，所以 $\sqrt{2ab}\leqslant\dfrac12$，即 $ab\leqslant\dfrac18$。当且仅当 $a=2b$，即 $a=\dfrac12$，$b=\dfrac14$ 时取等号，所以 $ab$ 的最大值为 $\dfrac18$。
+@ex35
+H: 观察结构：$\dfrac1a$ 与 $\dfrac{a}{b^{2}}$ 相乘恰好得 $\dfrac{1}{b^{2}}$，两者先用基本不等式；再把结果与 $b$ 用一次基本不等式。两次取等要同时成立。
+A: $2\sqrt{2}$
+S: 因为 $a>0$，$b>0$，所以 $\dfrac1a+\dfrac{a}{b^{2}}\geqslant 2\sqrt{\dfrac1a\cdot\dfrac{a}{b^{2}}}=\dfrac{2}{b}$，当且仅当 $\dfrac1a=\dfrac{a}{b^{2}}$ 即 $a=b$ 时取等号。
+于是 $\dfrac1a+\dfrac{a}{b^{2}}+b\geqslant \dfrac{2}{b}+b\geqslant 2\sqrt{\dfrac{2}{b}\cdot b}=2\sqrt{2}$，当且仅当 $\dfrac2b=b$ 即 $b=\sqrt{2}$ 时取等号。
+两次取等条件同时满足：$a=b=\sqrt{2}$。故最小值为 $2\sqrt{2}$。
+@ex36
+H: 分子分母结构对称于 $a^{4}$ 与 $4b^{4}$。先固定 $ab$：由 $a^{4}+4b^{4}\geqslant 4a^{2}b^{2}$ 得分子 $\geqslant 4(ab)^{2}+1$，再令 $t=ab>0$，化为 $4t+\dfrac1t$ 求最小值。
+A: $4$
+S: 因为 $ab>0$，由基本不等式 $a^{4}+4b^{4}\geqslant 2\sqrt{a^{4}\cdot4b^{4}}=4a^{2}b^{2}$，当且仅当 $a^{4}=4b^{4}$，即 $a^{2}=2b^{2}$ 时取等号。
+所以 $\dfrac{a^{4}+4b^{4}+1}{ab}\geqslant \dfrac{4(ab)^{2}+1}{ab}=4ab+\dfrac{1}{ab}\geqslant 2\sqrt{4ab\cdot\dfrac{1}{ab}}=4$。
+当且仅当 $4ab=\dfrac{1}{ab}$ 即 $ab=\dfrac12$，且 $a^{2}=2b^{2}$（此时 $a^{2}=\dfrac{\sqrt2}{2}$，$b^{2}=\dfrac{\sqrt2}{4}$）时，两处等号同时成立。故最小值为 $4$。
+@ex37
+H: 条件给的是平方和，要证的是倒数和。把 $\dfrac{1}{a^{2}}+\dfrac{1}{b^{2}}$ 通分得 $\dfrac{a^{2}+b^{2}}{a^{2}b^{2}}=\dfrac{2}{a^{2}b^{2}}$，再用 $a^{2}b^{2}\leqslant\left(\dfrac{a^{2}+b^{2}}{2}\right)^{2}$。
+A: 证明见解析
+S: 因为 $a^{2}b^{2}\leqslant\left(\dfrac{a^{2}+b^{2}}{2}\right)^{2}$（当且仅当 $a^{2}=b^{2}$ 时取等号），且 $a^{2}+b^{2}=2$，所以 $a^{2}b^{2}\leqslant 1$。
+于是 $\dfrac{1}{a^{2}}+\dfrac{1}{b^{2}}=\dfrac{a^{2}+b^{2}}{a^{2}b^{2}}=\dfrac{2}{a^{2}b^{2}}\geqslant 2$。
+当且仅当 $a^{2}=b^{2}=1$，即 $a=\pm1$，$b=\pm1$ 时取等号。故 $\dfrac{1}{a^{2}}+\dfrac{1}{b^{2}}\geqslant 2$。

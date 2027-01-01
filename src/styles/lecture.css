@@ -1,0 +1,717 @@
+/* ============================================================
+   讲义正文排版（第 0 章起使用；来自 Markdown + KaTeX 渲染结果）
+   ============================================================ */
+
+.lecture {
+  max-width: 900px;
+}
+
+.lecture > .card {
+  margin: 14px 0 22px;
+}
+
+.lecture .card-stem .math-content {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: initial;
+}
+
+.lecture-md {
+  color: #1f2937;
+  font-size: 15px;
+  line-height: 1.85;
+  margin: 6px 0 4px;
+}
+
+.lecture-md h2 {
+  border-left: 4px solid #2f5fc4;
+  color: #16305c;
+  margin: 36px 0 14px;
+  padding-left: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lecture-md h2:first-child {
+  margin-top: 8px;
+}
+
+.lecture-md h3 {
+  color: #1f3a6e;
+  margin: 22px 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.lecture-md h4 {
+  color: #2c4a7c;
+  margin: 18px 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.lecture-md p {
+  margin: 0 0 12px;
+}
+
+.lecture-md ul,
+.lecture-md ol {
+  margin: 0 0 12px;
+  padding-left: 1.6em;
+}
+
+.lecture-md li {
+  margin: 4px 0;
+}
+
+.lecture-md li > p {
+  margin: 0 0 4px;
+}
+
+.lecture-md strong {
+  color: #14305e;
+}
+
+.lecture-md blockquote {
+  color: #5b4a2a;
+  background: #fff8eb;
+  border-left: 4px solid #e0a23c;
+  border-radius: 0 8px 8px 0;
+  margin: 14px 0 16px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.lecture-md blockquote p {
+  margin: 0 0 6px;
+}
+
+.lecture-md blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.lecture-md blockquote strong {
+  color: #9a6510;
+}
+
+.lecture-md blockquote ol,
+.lecture-md blockquote ul {
+  margin-bottom: 0;
+}
+
+.lecture-md table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 14px 0 16px;
+  font-size: 14px;
+}
+
+.lecture-md th,
+.lecture-md td {
+  border: 1px solid #dfe5ee;
+  padding: 8px 10px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.lecture-md th {
+  color: #1f3a6e;
+  background: #f2f6fc;
+  font-weight: 600;
+}
+
+.lecture-md hr {
+  border: 0;
+  border-top: 1px dashed #d7dee9;
+  margin: 26px 0;
+}
+
+.lecture-md .katex-display {
+  margin: 14px 0;
+  padding: 2px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.lecture-md .katex {
+  font-size: 1.06em;
+}
+
+.lecture-md code {
+  background: #f1f4f8;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.92em;
+}
+
+.lecture-md .demo-slot {
+  margin: 18px 0;
+}
+
+.lecture-md .demo-slot + p {
+  margin-top: 12px;
+}
+
+/* 讲义插图（由 PDF 转成的 PNG，放在 ./figures/ 下） */
+.math-content img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+.lecture-md p > img:only-child,
+.card-stem p > img:only-child {
+  display: block;
+  margin: 10px auto;
+  max-height: 460px;
+}
+
+.lecture-md td img {
+  max-height: 220px;
+  max-width: 100%;
+}
+
+.lecture-md blockquote img {
+  max-height: 240px;
+}
+
+/* 选择题图片选项：2×2 紧凑网格，选项标号与图同卡，限制图高 */
+.math-content .option-image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+  align-items: stretch;
+  margin: 12px 0 6px;
+}
+
+.math-content .option-image-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 10px 10px;
+  border: 1px solid #e4ebf5;
+  border-radius: 10px;
+  background: #fbfdff;
+}
+
+.option-image-head {
+  display: flex;
+  align-items: center;
+  line-height: 1.4;
+}
+
+.option-image-head .option-mark {
+  color: #2f5fc4;
+  background: #edf3fd;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.option-image-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 112px;
+  padding: 2px 0;
+}
+
+.option-image-media img {
+  display: block;
+  max-width: 100%;
+  max-height: 176px;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+@media (width<=520px) {
+  .math-content .option-image-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.solution-placeholder {
+  color: #6b7280;
+  background: #f5f7fb;
+  border: 1px dashed #cdd5e3;
+  border-radius: 8px;
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+/* 题目卡片上的题型徽标：例 1 / 练习 1 */
+.card-kind {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.card-kind--example {
+  color: #2f5fc4;
+  background: #eaf1fd;
+}
+
+.card-kind--exercise {
+  color: #0f7a6f;
+  background: #e3f6f3;
+}
+
+.detail-kicker .card-kind {
+  font-size: 12px;
+}
+
+/* 解析较长的演示结果允许换行 */
+.demo-bottom .demo-result {
+  line-height: 1.6;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.answer-box p {
+  margin: 0 0 6px;
+}
+
+.answer-box p:last-child {
+  margin-bottom: 0;
+}
+
+@media (width<=700px) {
+  .lecture-md {
+    font-size: 15px;
+  }
+
+  .lecture-md h2 {
+    margin-top: 28px;
+    font-size: 18px;
+  }
+}
+
+/* ============================================================
+   思路提示 / 知识点跳转 / 锚点高亮
+   ============================================================ */
+.anchored-heading {
+  scroll-margin-top: 84px;
+  transition: background-color 0.4s ease;
+  border-radius: 4px;
+}
+
+.anchored-heading.anchor-flash {
+  background: #fff3bf;
+  box-shadow: 0 0 0 6px #fff3bf;
+}
+
+.card-hint {
+  margin: 6px 0 8px;
+}
+
+.hint-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #f0c36d;
+  background: #fff8e6;
+  color: #8a5a00;
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hint-toggle:hover {
+  background: #fff1cc;
+}
+
+.hint-toggle.is-open {
+  background: #ffe9b0;
+  box-shadow: inset 0 0 0 1px #e7b04a;
+}
+
+.hint-toggle--big {
+  font-size: 14px;
+  padding: 8px 18px;
+}
+
+.hint-panel {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-left: 3px solid #e7b04a;
+  background: #fffbf0;
+  border-radius: 0 8px 8px 0;
+  color: #4a3b1c;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.hint-panel--detail {
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.hint-panel .math-content {
+  display: block;
+  overflow: visible;
+}
+
+.hint-panel p {
+  margin: 0 0 6px;
+}
+
+.hint-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.kp-link {
+  display: inline-block;
+  margin-top: 6px;
+  color: #2f5fc4;
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.kp-link:hover {
+  text-decoration: underline;
+}
+
+.card-tags .tag-kp,
+.detail-tags .tag-kp {
+  color: #2f5fc4;
+  background: #eaf1fd;
+  border: 1px solid #c9dbf8;
+  text-decoration: none;
+  cursor: pointer;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-tags .tag-kp:hover,
+.detail-tags .tag-kp:hover {
+  background: #dbe8fc;
+}
+
+.md-figure {
+  display: inline-block;
+}
+
+/* ============================================================
+   公式排版修正：上下标、分式与大型定界符的基线/行高/裁剪
+   ============================================================ */
+.lecture-md {
+  line-height: 1.95;
+}
+
+.lecture-md p,
+.lecture-md li,
+.math-content p,
+.hint-panel p,
+.answer-box p {
+  line-height: 1.95;
+}
+
+.katex {
+  line-height: 1.2;
+  text-rendering: auto;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 2px 8px;
+  margin: 12px 0;
+}
+
+.katex-display > .katex {
+  line-height: 1.25;
+  padding: 1px 0;
+}
+
+sup,
+sub {
+  line-height: 0;
+  font-size: 0.75em;
+}
+
+/* 分数块在行内时不再挤压上下行 */
+.lecture-md .katex .mfrac > span > span {
+  padding: 0 0.06em;
+}
+
+/* ============================================================
+   2D 交互演示（JSXGraph）：图像区实时公式 + 网格开关 + 嵌入滑条
+   ============================================================ */
+.d2-shell {
+  background: #fff;
+  border: 1px solid #e1e7f0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(30, 52, 100, 0.08);
+  margin: 16px 0;
+}
+
+.d2-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 288px;
+  align-items: stretch;
+  background: linear-gradient(180deg, #fbfdff 0%, #f6f9fe 100%);
+  border-bottom: 1px solid #edf1f7;
+}
+
+.d2-plot {
+  position: relative;
+  min-width: 0;
+  border-right: 1px solid #edf1f7;
+}
+
+.d2-canvas {
+  width: 100%;
+  height: 430px;
+}
+
+.d2-formula {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #dbe5f4;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(31, 63, 128, 0.08);
+  pointer-events: none;
+  overflow-x: auto;
+}
+
+.d2-formula-tag {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #2f5fc4;
+  background: #edf3fd;
+  border-radius: 999px;
+  padding: 2px 8px;
+  letter-spacing: 0.02em;
+}
+
+.d2-formula-body {
+  font-size: 15px;
+  color: #16305c;
+  white-space: nowrap;
+}
+
+.d2-formula-body .katex {
+  font-size: 1.06em;
+}
+
+.d2-toolbar {
+  position: static;
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.d2-toolbar button {
+  cursor: pointer;
+  border: 1px solid #d6e0ef;
+  background: #fff;
+  color: #4b5f82;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.d2-toolbar button:hover {
+  border-color: #2f5fc4;
+  color: #2f5fc4;
+}
+
+.d2-toolbar button.is-on {
+  background: #2f5fc4;
+  border-color: #2f5fc4;
+  color: #fff;
+}
+
+.d2-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 16px 18px;
+  background: #fbfdff;
+  overflow-y: auto;
+}
+
+.d2-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e8eef7;
+}
+
+.d2-panel-title {
+  color: #1f3a6e;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.d2-panel-body {
+  min-width: 0;
+}
+
+.d2-control + .d2-control {
+  margin-top: 14px;
+}
+
+.d2-control-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.d2-control-label {
+  color: #4a5871;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.d2-control-value {
+  color: #1f3a6e;
+  font: 500 12px ui-monospace, SFMono-Regular, Consolas, monospace;
+  flex-shrink: 0;
+}
+
+.d2-range {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  margin: 5px 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #9db9ef, #2f5fc4);
+  outline: none;
+  cursor: pointer;
+}
+
+.d2-range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #2f5fc4;
+  box-shadow: 0 1px 4px rgba(30, 60, 120, 0.3);
+}
+
+.d2-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #2f5fc4;
+  box-shadow: 0 1px 4px rgba(30, 60, 120, 0.3);
+}
+
+.d2-control-select {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.d2-select {
+  appearance: none;
+  width: 100%;
+  padding: 6px 26px 6px 10px;
+  font-size: 13px;
+  color: #26304a;
+  background: #fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>") right 10px center no-repeat;
+  border: 1px solid #dfe4ed;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.d2-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 10px 16px 12px;
+}
+
+.d2-result {
+  color: #2f5fc4;
+  background: #f0f4fc;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.d2-caption {
+  color: #8b95a7;
+  margin: 0;
+  font-size: 12px;
+}
+
+@media (width<=760px) {
+  .d2-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .d2-plot {
+    border-right: none;
+    border-bottom: 1px solid #edf1f7;
+  }
+
+  .d2-canvas {
+    height: 360px;
+  }
+
+  .d2-formula {
+    max-width: calc(100% - 24px);
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .d2-panel {
+    padding: 14px 16px 16px;
+  }
+}
+
+/* 侧边栏目录：底部留白，保证点击任意一节都能把该节滚动到目录区顶部 */
+.sidebar-content::after {
+  content: "";
+  display: block;
+  height: 46vh;
+}

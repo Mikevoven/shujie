@@ -1,0 +1,30 @@
+{
+  "name": "shujie-math",
+  "private": true,
+  "version": "0.2.0",
+  "description": "数阶 · 高中数学学习平台（讲义 / 2D·3D 交互演示 / 公式渲染）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "content:convert": "node tools/convert-tex/convert.mjs"
+  },
+  "dependencies": {
+    "jsxgraph": "^1.14.4",
+    "katex": "^0.19.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^6.30.6",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

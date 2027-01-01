@@ -1,0 +1,10 @@
+@ex3
+H: 已知 $\tan\theta$，用二倍角公式的“正切表示”：$\sin2\theta=\dfrac{2\tan\theta}{1+\tan^2\theta}$，$\cos2\theta=\dfrac{1-\tan^2\theta}{1+\tan^2\theta}$，$\tan2\theta=\dfrac{2\tan\theta}{1-\tan^2\theta}$。
+A: $\cos2\theta=-\dfrac35$，$\sin2\theta=\dfrac45$，$\tan2\theta=-\dfrac43$
+S: 由 $\tan\theta=2$ 得
+
+$\cos2\theta=\dfrac{\cos^2\theta-\sin^2\theta}{\cos^2\theta+\sin^2\theta}=\dfrac{1-\tan^2\theta}{1+\tan^2\theta}=\dfrac{1-4}{1+4}=-\dfrac35$，
+
+$\sin2\theta=\dfrac{2\sin\theta\cos\theta}{\sin^2\theta+\cos^2\theta}=\dfrac{2\tan\theta}{1+\tan^2\theta}=\dfrac{4}{5}$，
+
+$\tan2\theta=\dfrac{\sin2\theta}{\cos2\theta}=\dfrac{\frac45}{-\frac35}=-\dfrac43$（也可由 $\dfrac{2\tan\theta}{1-\tan^2\theta}=\dfrac{4}{1-4}=-\dfrac43$ 得到）.
